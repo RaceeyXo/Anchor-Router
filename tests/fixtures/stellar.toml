@@ -1,0 +1,16 @@
+# Test fixture shaped like a SEP-1 stellar.toml. Not a real anchor.
+NETWORK_PASSPHRASE = "Test SDF Network ; September 2015"
+SIGNING_KEY = "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF"
+WEB_AUTH_ENDPOINT = "https://anchor.example/auth"
+TRANSFER_SERVER_SEP0024 = "https://anchor.example/sep24/"
+ANCHOR_QUOTE_SERVER = "https://anchor.example/sep38"
+KYC_SERVER = "https://anchor.example/kyc"
+
+[DOCUMENTATION]
+ORG_NAME = "Example Anchor"
+
+[[CURRENCIES]]
+code = "USDC"
+issuer = "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF"
+status = "test"
+anchor_asset_type = "fiat"
