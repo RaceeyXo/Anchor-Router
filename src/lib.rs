@@ -2,3 +2,4 @@
 
 pub mod http;
 pub mod strkey;
+pub mod toml;
