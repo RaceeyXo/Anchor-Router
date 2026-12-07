@@ -16,14 +16,14 @@ Early. What works today:
   SEP-10 (requests a real challenge and checks its network passphrase),
   SEP-6, SEP-24, SEP-31 and SEP-38 (`/info`).
 - It lists enabled assets per capability (`sep24:deposit`, `sep38:quote`, ...).
-- No dependencies beyond the Python 3.11+ standard library.
+- Written in Rust. Endpoints of one anchor are probed concurrently.
 
 Not built yet: quote comparison, routing, a hosted API. Nothing here moves funds.
 
 ## Usage
 
 ```bash
-pip install -e .
+cargo install --path .
 anchor-router probe testanchor.stellar.org
 anchor-router probe testanchor.stellar.org --json
 ```
@@ -37,10 +37,12 @@ token), `invalid` (answered, but not in the shape the SEP specifies), `down`.
 ## Development
 
 ```bash
-python -m unittest discover -s tests -v
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+cargo test
 ```
 
-Tests use canned responses and never touch the network.
+Tests run against a local mock server and never touch the real network.
 
 ## License
 
